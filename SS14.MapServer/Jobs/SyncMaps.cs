@@ -1,6 +1,7 @@
 ﻿using Microsoft.IdentityModel.Tokens;
 using Quartz;
 using Serilog;
+using SS14.MapServer.Configuration;
 using SS14.MapServer.MapProcessing;
 using SS14.MapServer.MapProcessing.Services;
 using SS14.MapServer.Services;
@@ -16,15 +17,17 @@ public class SyncMaps : IJob
     public const string GitRefKey = "GitRef";
 
     private readonly ProcessQueue _processQueue;
+    private readonly GitConfiguration _gitConfiguration = new();
 
     public List<string>? Maps { get; set; }
-    public string GitRef { get; set; } = "master";
+    public string? GitRef { get; set; }
     public bool SyncAll { get; set; } = false;
     public bool ForceTiled { get; set; } = false;
 
-    public SyncMaps(ProcessQueue processQueue)
+    public SyncMaps(ProcessQueue processQueue, IConfiguration configuration)
     {
         _processQueue = processQueue;
+        configuration.Bind(GitConfiguration.Name, _gitConfiguration);
     }
 
     public async Task Execute(IJobExecutionContext context)
@@ -33,7 +36,7 @@ public class SyncMaps : IJob
             throw new JobExecutionException($"Job data value with key ${MapListKey} and type List<string> is missing");
 
         var processItem = new ProcessItem(
-            GitRef,
+            GitRef ?? _gitConfiguration.Branch,
             Maps!,
             LogCompletion,
             SyncAll: SyncAll,

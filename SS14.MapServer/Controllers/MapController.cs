@@ -26,6 +26,7 @@ public class MapController : ControllerBase
     private readonly IJobSchedulingService _schedulingService;
 
     private readonly ServerConfiguration _serverConfiguration = new();
+    private readonly GitConfiguration _gitConfiguration = new();
 
     public MapController(
         Context context,
@@ -39,6 +40,7 @@ public class MapController : ControllerBase
         _schedulingService = schedulingService;
         _mapService = mapService;
         configuration.Bind(ServerConfiguration.Name, _serverConfiguration);
+        configuration.Bind(GitConfiguration.Name, _gitConfiguration);
     }
 
     [HttpGet]
@@ -196,7 +198,8 @@ public class MapController : ControllerBase
         {
             {Jobs.SyncMaps.MapListKey, mapFileNames ?? new List<string>() },
             {Jobs.SyncMaps.SyncAllKey, syncAll},
-            {Jobs.SyncMaps.ForceTiledKey, forceTiled}
+            {Jobs.SyncMaps.ForceTiledKey, forceTiled},
+            {Jobs.SyncMaps.GitRefKey, _gitConfiguration.Branch}
         };
 
         await _schedulingService.RunJob<Jobs.SyncMaps>(nameof(Jobs.SyncMaps), "Sync", data);
