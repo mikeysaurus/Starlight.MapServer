@@ -56,14 +56,8 @@ public sealed class GitService
         if (!Path.IsPathRooted(repoDirectory))
             repoDirectory = Path.Join(Directory.GetCurrentDirectory(), repoDirectory);
 
-        var gitDirectory = Path.Join(repoDirectory, ".git");
-        if (!Directory.Exists(gitDirectory))
-        {
-            if (Directory.Exists(repoDirectory))
-                Directory.Delete(repoDirectory, true);
-
+        if (!Directory.Exists(repoDirectory))
             Clone(repoUrl, repoDirectory, gitRef);
-        }
 
         FetchAndCheckout(repoDirectory,  repoUrl, gitRef);
 

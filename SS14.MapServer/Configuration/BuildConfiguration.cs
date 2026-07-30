@@ -9,7 +9,7 @@ public sealed class BuildConfiguration
     public string RelativeOutputPath { get; set; } = "bin";
     public string MapRendererProjectName { get; set; } = "Content.MapRenderer";
     public string MapRendererCommand { get; set; } = "Content.MapRenderer.exe";
-    public string MapRendererOptionsString { get; set; } = "--format webp --viewer -f";
+    public string MapRendererOptionsString { get; set; } = "--format webp --viewer";
     public int ProcessTimeoutMinutes { get; set; } = 10;
     public string RelativeMapFilesPath { get; set; } = "Resources/MapImages";
     public string MapDataFileName { get; set; } = "map.json";
