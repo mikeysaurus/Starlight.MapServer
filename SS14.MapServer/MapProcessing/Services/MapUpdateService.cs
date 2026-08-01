@@ -87,7 +87,10 @@ public sealed class MapUpdateService
             _buildConfiguration.MapRendererOptionsString
         };
 
-        args.AddRange(maps);
+        args.AddRange(maps
+            .Select(NormalizeMapSelector)
+            .Where(map => !string.IsNullOrWhiteSpace(map))
+            .Distinct(StringComparer.OrdinalIgnoreCase));
 
         var path = _buildConfiguration.Runner switch
         {
@@ -98,5 +101,15 @@ public sealed class MapUpdateService
 
         var mapIds = await _mapReaderService.UpdateMapsFromFs(path,  strippedGitRef, forceTiled, cancellationToken);
         return new MapProcessResult(strippedGitRef, mapIds);
+    }
+
+    private static string NormalizeMapSelector(string map)
+    {
+        var fileName = Path.GetFileName(map);
+        if (fileName.EndsWith(".yml", StringComparison.OrdinalIgnoreCase) ||
+            fileName.EndsWith(".yaml", StringComparison.OrdinalIgnoreCase))
+            return Path.GetFileNameWithoutExtension(fileName);
+
+        return fileName;
     }
 }
