@@ -7,13 +7,13 @@ Serilog:
 
 DetailedErrors: true
 ConnectionStrings:
-    default: "Server=127.0.0.1;Port=5432;Database=maps;User Id=postgres;Password=postgres;"
+    default: "Server=127.0.0.1;Port=5432;Database=postgres;User Id=postgres;Password=postgres;"
 
 Auth:
     ApiKey: "debug"
 
 Processing:
-    TargetDirectory: "/tmp/mapstest/build"
+    TargetDirectory: "C:/tmp/mapstest/build"
     DirectoryPoolMaxSize: 3
 
 Github:
@@ -26,4 +26,8 @@ Server:
     Language: "en-US"
 
 Git:
-    Branch: "master"
+    RepositoryUrl: "https://github.com/ss14Starlight/space-station-14"
+    Branch: "Starlight"
+    MapFilePatterns:
+        - "Resources/Maps/_Starlight/Stations/*.yml"
+        - "Resources/Maps/_Starlight/Centcomms/*.yml"

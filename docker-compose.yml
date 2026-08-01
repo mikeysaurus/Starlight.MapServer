@@ -1,10 +1,12 @@
-version: '3.3'
 services:
   #The ss14 map server container doesn't support https on its own. Please use a reverse proxy
   ss14mapserver:
+    #image: ghcr.io/space-wizards/ss14.mapserver:latest
+    image: ghcr.io/mikeysaurus/starlight.mapserver:development
     build:
       context: ./
-      dockerfile: SS14.MapServer/Dockerfile
+      #dockerfile: SS14.MapServer/Dockerfile
+      dockerfile: Starlight.MapServer/Dockerfile
     volumes:
       - ./appsettings.yaml:/app/appsettings.yaml #This is a file
       - ./private-key.pem:/app/private-key.pem #
@@ -22,4 +24,6 @@ services:
     environment:
       - POSTGRES_PASSWORD=postgres #Replace postgres with a randomly generated password
     volumes:
-      - ./data:/var/lib/postgresql/data
+      - ./data:/var/lib/postgresql/18/data
+    ports:
+      - 5432:5432
